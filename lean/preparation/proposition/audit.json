@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An interval with thirty two positions still admits an avoiding coloring.",
+      "clause": "palette",
+      "conclusion": "Unused labels are allowed even for constant assignments.",
+      "definitions": "The finite codomain gives the available color labels.",
+      "dependencies": "Translating the finite block to zero preserves every positive gap.",
+      "hypotheses": "The seven chosen indices must be increasing and have one common color.",
+      "nonvacuity": "In a constant coloring the first seven even offsets work.",
+      "quantifiers": "Every binary coloring of the finite block is quantified.",
+      "scope_and_credit": "The finite claim specifies an explicit interval length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interval with thirty two positions still admits an avoiding coloring.",
+      "clause": "block",
+      "conclusion": "Every selected value is confined to the given block.",
+      "definitions": "The finite ordinal represents thirty three consecutive offsets.",
+      "dependencies": "Adding the same positive starting position preserves all differences.",
+      "hypotheses": "The seven chosen indices must be increasing and have one common color.",
+      "nonvacuity": "In a constant coloring the first seven even offsets work.",
+      "quantifiers": "Every binary coloring of the finite block is quantified.",
+      "scope_and_credit": "The finite claim specifies an explicit interval length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interval with thirty two positions still admits an avoiding coloring.",
+      "clause": "sequence",
+      "conclusion": "Every selected term has the same witnessed color.",
+      "definitions": "A function on naturals encodes a finite initial segment.",
+      "dependencies": "Values beyond the requested length may be filled arbitrarily.",
+      "hypotheses": "The seven chosen indices must be increasing and have one common color.",
+      "nonvacuity": "In a constant coloring the first seven even offsets work.",
+      "quantifiers": "Every binary coloring of the finite block is quantified.",
+      "scope_and_credit": "The finite claim specifies an explicit interval length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interval with thirty two positions still admits an avoiding coloring.",
+      "clause": "adjacency",
+      "conclusion": "The last selected term has no extra successor constraint.",
+      "definitions": "A step is tested when the next index is still inside the segment.",
+      "dependencies": "Zero indexing gives exactly one fewer step than terms.",
+      "hypotheses": "The seven chosen indices must be increasing and have one common color.",
+      "nonvacuity": "In a constant coloring the first seven even offsets work.",
+      "quantifiers": "Every binary coloring of the finite block is quantified.",
+      "scope_and_credit": "The finite claim specifies an explicit interval length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interval with thirty two positions still admits an avoiding coloring.",
+      "clause": "gaps",
+      "conclusion": "Successive gaps are genuinely positive integers.",
+      "definitions": "The strict order compares consecutive selected terms.",
+      "dependencies": "Strict growth prevents natural subtraction from truncating a negative difference.",
+      "hypotheses": "The seven chosen indices must be increasing and have one common color.",
+      "nonvacuity": "In a constant coloring the first seven even offsets work.",
+      "quantifiers": "Every binary coloring of the finite block is quantified.",
+      "scope_and_credit": "The finite claim specifies an explicit interval length.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35f266a045e4f081ec6c6271d168bd05f7df6cd33dddfbcc67bb3d19622c91a1",
+  "repository": "lean4human/L4H-20261215-160344-F785-SevenTermsWithPrimeGapsInThirtyThreeConsecutiveIntegers",
+  "reviewer_operation": "site-review-bh4s_n9IFY2fAwxswnioSd8HjWAhHsdndVxaDVnKFnI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The finite claim specifies an explicit interval length. The seven chosen indices must be increasing and have one common color. The reported table gives thirty three for seven terms. I fixed the first color and recursively extended avoiding prefixes, tracking the longest monochromatic prime step path ending at each position. One prefix survived at length thirty two and none at thirty three.",
+  "source_digest": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
+  "target_id": "proposition"
+}

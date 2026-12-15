@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2-coloring",
+      "id": "palette",
+      "lean_fragment": "∀ c : Fin 33 → Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "33 consecutive positive integers",
+      "id": "block",
+      "lean_fragment": "Fin 33",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "monochromatic 7-term",
+      "id": "sequence",
+      "lean_fragment": "∀ i < 7, c (x i) = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7-term",
+      "id": "adjacency",
+      "lean_fragment": "∀ i : ℕ, i + 1 < 7 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ P $-diffsequence",
+      "id": "gaps",
+      "lean_fragment": "x i < x (i + 1) ∧ Nat.Prime ((x (i + 1)).val - (x i).val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-79591af495882557f6e6154b59de0ead7b5326ba",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the finite guarantee stated in the source. Its proof can be checked using only the possible prime steps inside the block.",
+      "credit": "Open Problem Garden lists this finite assertion as known. Bruce M. Landman and Aaron Robertson report the exact threshold in their table of computed values.",
+      "motivation": "An assertion for arbitrarily long sequences need not give a usable interval length for seven terms.",
+      "statement": "Every coloring of any block of 33 consecutive positive integers with two available colors admits seven strictly increasing integers of one color whose six successive differences are prime.",
+      "title": "Seven terms of one color with prime gaps in every block of thirty-three integers"
+    },
+    "zh": {
+      "contribution": "这道题单独检验原页给出的有限区间保证。检查时只需考虑区间内可能出现的素数步长。",
+      "credit": "Open Problem Garden 将此项列为已知结论。Bruce M. Landman 和 Aaron Robertson 在计算结果表中列出了精确阈值。",
+      "motivation": "即使知道存在任意长的同色序列，仍需确定多长的区间足以保证七项出现。",
+      "statement": "任意二染色连续的 33 个正整数，总可以选出严格递增的七个同色数，使六个相邻差都是素数。",
+      "title": "连续三十三个正整数二染色中的同色七项素数差序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-160344-F785-SevenTermsWithPrimeGapsInThirtyThreeConsecutiveIntegers",
+  "review_scope": {
+    "boundary_cases": "Offsets zero and thirty-two are both available. Only the six pairs of successive selected terms are constrained. Step two is allowed.",
+    "correspondence": {
+      "conclusion": "The first seven offsets are strictly increasing, have a common color and give six prime differences.",
+      "correspondence": "Translation preserves order and differences. Any seven selected offsets extend to a total function by repeating the last offset after index six. The conditions ignore that tail.",
+      "definitions": "The interval starts at any positive integer. Selected positions need not be consecutive. Each gap may be a different prime.",
+      "hypotheses": "Translate any positive block to offsets zero through thirty-two and transport its coloring. Conversely any coloring of the offsets is realized on the block starting at one.",
+      "reviewer": "site-review-bh4s_n9IFY2fAwxswnioSd8HjWAhHsdndVxaDVnKFnI",
+      "scope": "The claim asks for the guarantee on thirty-three positions only. Minimality is not a requirement.",
+      "source_statement": "Every coloring of any block of 33 consecutive positive integers with two available colors admits seven strictly increasing integers of one color whose six successive differences are prime."
+    },
+    "dependencies": "Mathlib.Data.Nat.Prime.Basic supplies Nat.Prime. No accessibility or enumeration result is assumed.",
+    "domains": "The thirty-three offsets form Fin 33. Indices zero through six select seven of those offsets. The palette is Fin 2.",
+    "nonvacuity": "In a constant coloring, offsets zero, two, four, six, eight, ten and twelve give an example.",
+    "preparer": "site-publication-79591af495882557f6e6154b59de0ead7b5326ba",
+    "reviewer": "site-review-bh4s_n9IFY2fAwxswnioSd8HjWAhHsdndVxaDVnKFnI",
+    "source_sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
+    "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce M. Landman",
+      "Aaron Robertson"
+    ],
+    "locator": "Open Problem Garden, node 1797, Discussion, fourth paragraph on 33 consecutive positive integers",
+    "path": "README.md",
+    "prior_credit": "Open Problem Garden lists this finite assertion as known. Bruce M. Landman and Aaron Robertson report the exact threshold in their table of computed values.",
+    "revision": "79591af495882557f6e6154b59de0ead7b5326ba",
+    "sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d"
+  },
+  "source_digest": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
+  "sources": {
+    "README.md": {
+      "sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : Fin 33 → Fin 2,\n    ∃ (x : ℕ → Fin 33) (a : Fin 2),\n      (∀ i < 7, c (x i) = a) ∧\n      ∀ i : ℕ, i + 1 < 7 →\n        x i < x (i + 1) ∧ Nat.Prime ((x (i + 1)).val - (x i).val)\n",
+    "state": "preparing",
+    "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763"
+  },
+  "target_id": "proposition"
+}
