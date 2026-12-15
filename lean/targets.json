@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763",
-      "source": {
-        "revision": "79591af495882557f6e6154b59de0ead7b5326ba",
-        "path": "README.md",
-        "sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
-        "authors": [
-          "Bruce M. Landman",
-          "Aaron Robertson"
-        ],
-        "locator": "Open Problem Garden, node 1797, Discussion, fourth paragraph on 33 consecutive positive integers",
-        "prior_credit": "Open Problem Garden lists this finite assertion as known. Bruce M. Landman and Aaron Robertson report the exact threshold in their table of computed values."
-      },
       "reading": {
         "en": {
           "statement": "Every coloring of any block of 33 consecutive positive integers with two available colors admits seven strictly increasing integers of one color whose six successive differences are prime.",
@@ -36,7 +23,44 @@
           "title": "连续三十三个正整数二染色中的同色七项素数差序列",
           "value": "这道题单独检验原页给出的有限区间保证。检查时只需考虑区间内可能出现的素数步长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Offsets zero and thirty-two are both available. Only the six pairs of successive selected terms are constrained. Step two is allowed.",
+        "correspondence": {
+          "conclusion": "The first seven offsets are strictly increasing, have a common color and give six prime differences.",
+          "correspondence": "Translation preserves order and differences. Any seven selected offsets extend to a total function by repeating the last offset after index six. The conditions ignore that tail.",
+          "definitions": "The interval starts at any positive integer. Selected positions need not be consecutive. Each gap may be a different prime.",
+          "hypotheses": "Translate any positive block to offsets zero through thirty-two and transport its coloring. Conversely any coloring of the offsets is realized on the block starting at one.",
+          "reviewer": "site-review-bh4s_n9IFY2fAwxswnioSd8HjWAhHsdndVxaDVnKFnI",
+          "scope": "The claim asks for the guarantee on thirty-three positions only. Minimality is not a requirement.",
+          "source_statement": "Every coloring of any block of 33 consecutive positive integers with two available colors admits seven strictly increasing integers of one color whose six successive differences are prime."
+        },
+        "dependencies": "Mathlib.Data.Nat.Prime.Basic supplies Nat.Prime. No accessibility or enumeration result is assumed.",
+        "domains": "The thirty-three offsets form Fin 33. Indices zero through six select seven of those offsets. The palette is Fin 2.",
+        "evidence": {
+          "audit_sha256": "42f1d40517bf7653b96d9f618933a802f47b03809764ac3f784696d4abf1e90f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35f266a045e4f081ec6c6271d168bd05f7df6cd33dddfbcc67bb3d19622c91a1"
+        },
+        "nonvacuity": "In a constant coloring, offsets zero, two, four, six, eight, ten and twelve give an example.",
+        "preparer": "site-publication-79591af495882557f6e6154b59de0ead7b5326ba",
+        "reviewer": "site-review-bh4s_n9IFY2fAwxswnioSd8HjWAhHsdndVxaDVnKFnI",
+        "source_sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
+        "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763"
+      },
+      "source": {
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1797, Discussion, fourth paragraph on 33 consecutive positive integers",
+        "path": "README.md",
+        "prior_credit": "Open Problem Garden lists this finite assertion as known. Bruce M. Landman and Aaron Robertson report the exact threshold in their table of computed values.",
+        "revision": "79591af495882557f6e6154b59de0ead7b5326ba",
+        "sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d"
+      },
+      "state": "ready",
+      "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763"
     }
   }
 }
