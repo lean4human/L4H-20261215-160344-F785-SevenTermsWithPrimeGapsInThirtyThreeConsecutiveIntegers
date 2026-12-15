@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-160344-F785-SevenTermsWithPrimeGapsInThirtyThreeConsecutiveIntegers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6e131e7688551576d06f29f664fcd428e90fe9ba45898220313930af917d0763",
+      "source": {
+        "revision": "79591af495882557f6e6154b59de0ead7b5326ba",
+        "path": "README.md",
+        "sha256": "b7c12687828eec91c8f911129017cb054e69b51c7fd3bab5515b0db35e0aca5d",
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson"
+        ],
+        "locator": "Open Problem Garden, node 1797, Discussion, fourth paragraph on 33 consecutive positive integers",
+        "prior_credit": "Open Problem Garden lists this finite assertion as known. Bruce M. Landman and Aaron Robertson report the exact threshold in their table of computed values."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every coloring of any block of 33 consecutive positive integers with two available colors admits seven strictly increasing integers of one color whose six successive differences are prime.",
+          "title": "Seven terms of one color with prime gaps in every block of thirty-three integers",
+          "value": "This target isolates the finite guarantee stated in the source. Its proof can be checked using only the possible prime steps inside the block."
+        },
+        "zh": {
+          "statement": "任意二染色连续的 33 个正整数，总可以选出严格递增的七个同色数，使六个相邻差都是素数。",
+          "title": "连续三十三个正整数二染色中的同色七项素数差序列",
+          "value": "这道题单独检验原页给出的有限区间保证。检查时只需考虑区间内可能出现的素数步长。"
+        }
+      }
+    }
+  }
 }
